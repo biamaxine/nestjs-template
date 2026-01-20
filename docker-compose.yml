@@ -1,0 +1,29 @@
+services:
+  api:
+    build: .
+    container_name: api
+    entrypoint: ./entrypoint.sh
+    restart: always
+    ports:
+      - "3000:3000"
+      - "5555:5555"
+    volumes:
+      - .:/home/node/api
+    env_file:
+      - .env
+    depends_on:
+      - db
+
+  db:
+    build: ./db
+    container_name: db
+    restart: always
+    tty: true
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db/db_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DATABASE=nestjs-template
+      - POSTGRES_PASSWORD=docker
+
