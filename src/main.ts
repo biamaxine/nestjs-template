@@ -3,9 +3,12 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
 import { API_METADATA } from './api.metadata';
 import { ApiModule } from './api.module';
+import { ExceptionsFilter } from './shared/filters/exceptions.filter';
 
 async function bootstrap() {
   const api = await NestFactory.create(ApiModule);
+
+  api.useGlobalFilters(new ExceptionsFilter());
 
   const config = new DocumentBuilder()
     .setTitle(API_METADATA.title)
